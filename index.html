@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OWL — Our Watch List | Club Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft ambient pastel blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" id="brandHome" aria-label="OWL Home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="11" fill="currentColor" opacity="0.16"/>
+            <circle cx="13" cy="17.5" r="4.8" fill="#FFFDF9" stroke="currentColor" stroke-width="2"/>
+            <circle cx="23" cy="17.5" r="4.8" fill="#FFFDF9" stroke="currentColor" stroke-width="2"/>
+            <circle cx="13.5" cy="17.5" r="2" fill="#1F2333"/>
+            <circle cx="22.5" cy="17.5" r="2" fill="#1F2333"/>
+            <circle cx="14.2" cy="16.8" r="0.65" fill="#fff"/>
+            <circle cx="23.2" cy="16.8" r="0.65" fill="#fff"/>
+            <path d="M16 22.6L18 25.6L20 22.6H16Z" fill="#FF9F43"/>
+            <path d="M8.5 11L13 13M27.5 11L23 13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>OWL</strong>
+          <span>Our Watch List</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary views">
+        <button class="nav-tab active" data-tab="discover">Discover</button>
+        <button class="nav-tab" data-tab="meetups">Meetups</button>
+        <button class="nav-tab" data-tab="members">Members</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-soft" id="btnWatchlistShortcut" title="View saved watchlist">
+          <span>★</span>
+          <span class="hide-sm">Watchlist</span>
+          <span class="badge-count" id="watchlistCount">0</span>
+        </button>
+        <button class="btn-pop" id="btnSurprise" title="Pick a random recommendation">
+          <span aria-hidden="true">🎲</span>
+          <span class="hide-sm">Pick for Me</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- DISCOVER VIEW -->
+    <section id="view-discover" class="view active">
+      <!-- Breezy Bento Hero Spotlight -->
+      <div class="hero-wrap">
+        <section class="hero" id="heroSpotlight" aria-label="Featured Club Recommendation">
+          <div class="hero-glow" id="heroBackdrop"></div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <div class="hero-eyebrow" id="heroEyebrow">✨ CLUB SPOTLIGHT</div>
+              <h1 class="hero-title" id="heroTitle">Loading recommendations…</h1>
+              <div class="hero-meta" id="heroMeta"></div>
+              <p class="hero-summary" id="heroSummary"></p>
+              <div class="hero-review" id="heroReview"></div>
+              <div class="hero-actions">
+                <button class="btn-pop btn-lg" id="heroDetailsBtn">See Full Details →</button>
+                <button class="btn-outline btn-lg" id="heroWatchlistBtn">+ Watchlist</button>
+                <div class="hero-carousel-controls">
+                  <button class="icon-btn" id="heroPrev" aria-label="Previous spotlight">‹</button>
+                  <span class="hero-dots" id="heroDots"></span>
+                  <button class="icon-btn" id="heroNext" aria-label="Next spotlight">›</button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-poster-wrap">
+              <div class="hero-poster-frame" id="heroPosterFrame"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Cheerful Stats Strip -->
+      <section class="stats-strip" id="statsStrip" aria-label="Archive statistics"></section>
+
+      <!-- Search & Filters Card -->
+      <section class="controls-section">
+        <div class="controls-card">
+          <div class="controls-top">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.65 16.65"></path>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search titles, genres, summaries, reviews, or who recommended it… (/)"
+                autocomplete="off"
+              />
+              <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <div class="controls-right">
+              <select id="sortSelect" aria-label="Sort recommendations">
+                <option value="featured">Sort: Featured</option>
+                <option value="count">Most Recommended</option>
+                <option value="rating">Highest Rated</option>
+                <option value="rt">Rotten Tomatoes %</option>
+                <option value="meetup">Latest Meetup</option>
+                <option value="year">Newest Release</option>
+                <option value="yearAsc">Oldest Classic</option>
+                <option value="title">Title (A–Z)</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Layout toggle">
+                <button class="toggle-btn active" data-layout="grid" title="Card Grid View" aria-label="Grid view">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="2" width="6.8" height="6.8" rx="1.6"/><rect x="11.2" y="2" width="6.8" height="6.8" rx="1.6"/><rect x="2" y="11.2" width="6.8" height="6.8" rx="1.6"/><rect x="11.2" y="11.2" width="6.8" height="6.8" rx="1.6"/></svg>
+                </button>
+                <button class="toggle-btn" data-layout="list" title="Compact List View" aria-label="List view">
+                  <svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="16" height="2.6" rx="1.2"/><rect x="2" y="8.7" width="16" height="2.6" rx="1.2"/><rect x="2" y="14.4" width="16" height="2.6" rx="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Movie or TV Show Category Pills -->
+          <div class="type-pills" id="typePills" role="tablist" aria-label="Filter by movie or TV show"></div>
+
+          <!-- Main Dropdown Filters: Recommender, Genre, Decade, Rating, Meetup -->
+          <div class="dropdown-filters">
+            <label class="filter-field">
+              <span>Recommender</span>
+              <select id="memberFilter" aria-label="Filter by recommender">
+                <option value="">All Members</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>Genre</span>
+              <select id="genreFilter" aria-label="Filter by genre">
+                <option value="">All Genres</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>Decade</span>
+              <select id="decadeFilter" aria-label="Filter by decade">
+                <option value="">All Decades</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>Rating</span>
+              <select id="ratingFilter" aria-label="Filter by rating">
+                <option value="">Any Rating</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>Meetup</span>
+              <select id="meetupFilter" aria-label="Filter by meetup">
+                <option value="">All Meetups</option>
+              </select>
+            </label>
+
+            <label class="checkbox-pill">
+              <input type="checkbox" id="hideWatchedToggle" />
+              <span>Hide watched</span>
+            </label>
+
+            <button class="btn-reset" id="resetFiltersBtn" hidden>Clear all</button>
+          </div>
+
+          <div class="results-bar">
+            <span id="resultsCount">Showing 0 recommendations</span>
+            <span class="active-filter-chips" id="activeFilterChips"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Grid Catalog -->
+      <section class="catalog-wrap">
+        <div id="catalogGrid" class="catalog-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">🍿</div>
+          <h3>Nothing popped up for those filters</h3>
+          <p>Try loosening a genre, decade, or rating — there are plenty more great watches waiting!</p>
+          <button class="btn-pop" id="emptyResetBtn">Show everything</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- MEETUPS TIMELINE VIEW -->
+    <section id="view-meetups" class="view">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">SESSION LOG</div>
+          <h2 class="page-title">Meetup Timeline</h2>
+          <p class="page-subtitle">Browse every hangout from newest to oldest — with clickable recommendations and what the group discussed.</p>
+        </div>
+        <div class="search-box small">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20L16.65 16.65"></path>
+          </svg>
+          <input type="search" id="meetupSearchInput" placeholder="Filter meetups, members, or titles…" autocomplete="off" />
+        </div>
+      </div>
+      <div id="meetupsList" class="meetups-list"></div>
+    </section>
+
+    <!-- MEMBERS LEADERBOARD VIEW -->
+    <section id="view-members" class="view">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">TASTE MAKERS</div>
+          <h2 class="page-title">Club Members</h2>
+          <p class="page-subtitle">See who brought the most gems to the table, their go-to genres, and explore their picks.</p>
+        </div>
+        <div class="search-box small">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20L16.65 16.65"></path>
+          </svg>
+          <input type="search" id="memberSearchInput" placeholder="Search member or favorite title…" autocomplete="off" />
+        </div>
+      </div>
+      <div id="membersGrid" class="members-grid"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-tint" id="modalBackdrop"></div>
+      <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+      <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous title">‹</button>
+      <button class="modal-nav modal-next" id="modalNext" aria-label="Next title">›</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>OWL — Our Watch List</strong>
+        <p class="muted">
+          Gathered from <span id="footerMeetups">37</span> club meetups.
+          Summaries, reviews, ratings &amp; posters pulled from TVMaze, Wikipedia, Apple iTunes &amp; MyAnimeList.
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-outline btn-sm" id="btnExportList">Export My Watchlist</button>
+        <a class="btn-soft btn-sm" href="https://docs.google.com/spreadsheets/d/12HDFIqUOagFfDH40te_WsxOwotag6vIp1tlfQnLZU68/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Source Sheet ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/recommendations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
